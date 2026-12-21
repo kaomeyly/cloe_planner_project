@@ -53,17 +53,14 @@ class ResigterScreenView extends GetView<ResigterScreenViewController> {
 
     return Column(
       children: [
-        const SizedBox(height: 40),
-
+        SizedBox(height: 40),
         FadeSlideIn(
           child: Image.asset(
             "assets/images/logo/cloud.png",
             width: width * 0.35,
           ),
         ),
-
         SizedBox(height: 12),
-
         FadeSlideIn(
           delayMs: 150,
           child: Column(
@@ -88,11 +85,11 @@ class ResigterScreenView extends GetView<ResigterScreenViewController> {
                   height: 1.1,
                 ),
               ),
-              const SizedBox(height: 8),
+              SizedBox(height: 8),
               Text(
                 "Sign up to start planning your day.",
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textDark.withValues(alpha: 0.7),
@@ -101,46 +98,40 @@ class ResigterScreenView extends GetView<ResigterScreenViewController> {
             ],
           ),
         ),
-
-        const SizedBox(height: 28),
-
+        SizedBox(height: 28),
         FadeSlideIn(
           delayMs: 250,
           child: CustomTextField(
             controller: controller.nameController,
             label: "Full name",
-            hint: "Your name",
+            hint: "FullName",
             prefixIcon: Icons.person_outline_rounded,
             keyboardType: TextInputType.name,
             textInputAction: TextInputAction.next,
             validator: controller.validateName,
           ),
         ),
-
-        const SizedBox(height: 18),
-
+        SizedBox(height: 18),
         FadeSlideIn(
           delayMs: 320,
           child: CustomTextField(
             controller: controller.emailController,
-            label: "Email",
-            hint: "kaomeyly@gmail.com",
+            label: "Email Address",
+            hint: "Email",
             prefixIcon: Icons.mail_outline_rounded,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
             validator: controller.validateEmail,
           ),
         ),
-
-        const SizedBox(height: 18),
-
+        SizedBox(height: 18),
         FadeSlideIn(
           delayMs: 390,
           child: Obx(
             () => CustomTextField(
               controller: controller.passwordController,
               label: "Password",
-              hint: "••••••••",
+              hint: "Password",
               prefixIcon: Icons.lock_outline_rounded,
               obscureText: controller.isPasswordHidden.value,
               textInputAction: TextInputAction.next,
@@ -157,16 +148,14 @@ class ResigterScreenView extends GetView<ResigterScreenViewController> {
             ),
           ),
         ),
-
-        const SizedBox(height: 18),
-
+        SizedBox(height: 18),
         FadeSlideIn(
           delayMs: 460,
           child: Obx(
             () => CustomTextField(
               controller: controller.confirmPasswordController,
               label: "Confirm password",
-              hint: "••••••••",
+              hint: "Confirm Password",
               prefixIcon: Icons.lock_outline_rounded,
               obscureText: controller.isConfirmHidden.value,
               textInputAction: TextInputAction.done,
@@ -184,7 +173,7 @@ class ResigterScreenView extends GetView<ResigterScreenViewController> {
           ),
         ),
 
-        const SizedBox(height: 28),
+        SizedBox(height: 28),
 
         FadeSlideIn(
           delayMs: 530,
@@ -200,7 +189,7 @@ class ResigterScreenView extends GetView<ResigterScreenViewController> {
           ),
         ),
 
-        const SizedBox(height: 24),
+        SizedBox(height: 24),
 
         FadeSlideIn(
           delayMs: 600,
@@ -209,7 +198,7 @@ class ResigterScreenView extends GetView<ResigterScreenViewController> {
             children: [
               Text(
                 "Already have an account? ",
-                style: GoogleFonts.inter(
+                style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textDark,
@@ -219,7 +208,7 @@ class ResigterScreenView extends GetView<ResigterScreenViewController> {
                 onTap: controller.goToLogin,
                 child: Text(
                   "Log in",
-                  style: GoogleFonts.inter(
+                  style: GoogleFonts.poppins(
                     fontSize: 14,
                     fontWeight: FontWeight.w800,
                     color: AppColors.accent,

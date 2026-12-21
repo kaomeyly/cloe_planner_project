@@ -8,7 +8,8 @@ class CustomTextField extends StatelessWidget {
     required this.controller,
     required this.label,
     required this.hint,
-    required this.prefixIcon,
+    this.prefixIcon, // was required, now optional
+    this.labelStyle, // new
     this.obscureText = false,
     this.suffixIcon,
     this.keyboardType,
@@ -19,16 +20,17 @@ class CustomTextField extends StatelessWidget {
   final TextEditingController controller;
   final String label;
   final String hint;
-  final IconData prefixIcon;
+  final IconData? prefixIcon; // nullable now
+  final TextStyle? labelStyle; // new
   final bool obscureText;
   final Widget? suffixIcon;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
   final String? Function(String?)? validator;
 
-  OutlineInputBorder _border(Color color, [double width = 1.5]) {
+  OutlineInputBorder _border(Color color, [double width = 1.1]) {
     return OutlineInputBorder(
-      borderRadius: BorderRadius.circular(24),
+      borderRadius: BorderRadius.circular(20),
       borderSide: BorderSide(color: color, width: width),
     );
   }
@@ -39,24 +41,26 @@ class CustomTextField extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
-          padding: EdgeInsets.only(left: 6, bottom: 8),
+          padding: const EdgeInsets.only(left: 6, bottom: 8),
           child: Text(
             label,
-            style: GoogleFonts.fredoka(
-              fontSize: 16,
-              fontWeight: FontWeight.w600,
-              color: AppColors.textDark,
-            ),
+            style:
+                labelStyle ??
+                GoogleFonts.fredoka(
+                  fontSize: 16,
+                  fontWeight: FontWeight.w600,
+                  color: AppColors.textDark,
+                ),
           ),
         ),
         Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(24),
+            borderRadius: BorderRadius.circular(20),
             boxShadow: [
               BoxShadow(
                 color: AppColors.primary.withValues(alpha: 0.35),
                 blurRadius: 20,
-                offset: Offset(0, 6),
+                offset: const Offset(0, 6),
               ),
             ],
           ),
@@ -84,13 +88,15 @@ class CustomTextField extends StatelessWidget {
                 horizontal: 20,
                 vertical: 18,
               ),
-              prefixIcon: Icon(prefixIcon, color: AppColors.primaryDark),
+              prefixIcon: prefixIcon == null
+                  ? null
+                  : Icon(prefixIcon, color: AppColors.primaryDark, size: 25),
               suffixIcon: suffixIcon,
               border: _border(Colors.transparent),
               enabledBorder: _border(AppColors.primary.withValues(alpha: 0.5)),
-              focusedBorder: _border(AppColors.primaryDark, 2),
+              focusedBorder: _border(AppColors.primaryDark, 1.5),
               errorBorder: _border(AppColors.accent),
-              focusedErrorBorder: _border(AppColors.accent, 2),
+              focusedErrorBorder: _border(AppColors.accent, 1.5),
               errorStyle: GoogleFonts.inter(
                 fontSize: 12,
                 fontWeight: FontWeight.w600,
