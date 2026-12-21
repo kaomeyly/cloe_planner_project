@@ -9,6 +9,6 @@ class HomeScreenView extends GetView<HomeScreenViewController> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold();
+    return Scaffold(appBar: AppBar(title: Text("Hello Home Screen")));
   }
 }
