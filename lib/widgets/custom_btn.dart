@@ -7,47 +7,55 @@ class CustomBtn extends StatelessWidget {
     super.key,
     required this.label,
     required this.onPressed,
-    this.backgroundColor = AppColors.primary,
+    this.colors = const [AppColors.primary, Color(0xFF9B87E8)],
     this.textColor = AppColors.primaryDark,
+    this.begin = Alignment.centerLeft,
+    this.end = Alignment.centerRight,
   });
 
   final String label;
   final VoidCallback? onPressed;
-  final Color backgroundColor;
+  final List<Color> colors; // the colors that get mixed
   final Color textColor;
+  final Alignment begin;
+  final Alignment end;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: 64,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(30),
-        boxShadow: [
-          BoxShadow(
-            color: backgroundColor,
-            blurRadius: 24,
-            spreadRadius: 2,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: ElevatedButton(
-        onPressed: onPressed,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: backgroundColor,
-          foregroundColor: textColor,
-          elevation: 0,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(30),
-          ),
+    final radius = BorderRadius.circular(20);
+
+    return Opacity(
+      opacity: onPressed == null ? 0.5 : 1,
+      child: Container(
+        width: double.infinity,
+        height: 58,
+        decoration: BoxDecoration(
+          borderRadius: radius,
+          gradient: LinearGradient(colors: colors, begin: begin, end: end),
+          boxShadow: [
+            BoxShadow(
+              color: colors.first.withValues(alpha: 0.6),
+              blurRadius: 24,
+              spreadRadius: 2,
+              offset: const Offset(0, 6),
+            ),
+          ],
         ),
-        child: Text(
-          label,
-          style: GoogleFonts.fredoka(
-            fontSize: 20,
-            fontWeight: FontWeight.bold,
-            color: textColor,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: radius,
+            onTap: onPressed,
+            child: Center(
+              child: Text(
+                label,
+                style: GoogleFonts.fredoka(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  color: textColor,
+                ),
+              ),
+            ),
           ),
         ),
       ),

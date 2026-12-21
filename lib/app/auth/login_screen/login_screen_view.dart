@@ -54,17 +54,14 @@ class LoginScreenView extends GetView<LoginScreenViewController> {
 
     return Column(
       children: [
-        const SizedBox(height: 60),
-
+        SizedBox(height: 60),
         FadeSlideIn(
           child: Image.asset(
             "assets/images/logo/cloud.png",
             width: width * 0.45,
           ),
         ),
-
-        const SizedBox(height: 16),
-
+        SizedBox(height: 16),
         FadeSlideIn(
           delayMs: 150,
           child: Column(
@@ -89,11 +86,11 @@ class LoginScreenView extends GetView<LoginScreenViewController> {
                   height: 1.1,
                 ),
               ),
-              const SizedBox(height: 10),
+              SizedBox(height: 10),
               Text(
                 "Log in to continue planning your day.",
                 textAlign: TextAlign.center,
-                style: GoogleFonts.inter(
+                style: GoogleFonts.poppins(
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
                   color: AppColors.textDark.withValues(alpha: 0.7),
@@ -102,31 +99,27 @@ class LoginScreenView extends GetView<LoginScreenViewController> {
             ],
           ),
         ),
-
         SizedBox(height: 32),
-
         FadeSlideIn(
           delayMs: 300,
           child: CustomTextField(
             controller: controller.emailController,
-            label: "Email",
-            hint: "kaomeyly@gmail.com",
+            label: "Email Adress",
+            hint: "Email",
             prefixIcon: Icons.mail_outline_rounded,
             keyboardType: TextInputType.emailAddress,
             textInputAction: TextInputAction.next,
             validator: controller.validateEmail,
           ),
         ),
-
         SizedBox(height: 20),
-
         FadeSlideIn(
           delayMs: 400,
           child: Obx(
             () => CustomTextField(
               controller: controller.passwordController,
               label: "Password",
-              hint: "••••••••",
+              hint: "Password",
               prefixIcon: Icons.lock_outline_rounded,
               obscureText: controller.isPasswordHidden.value,
               textInputAction: TextInputAction.done,
@@ -143,11 +136,12 @@ class LoginScreenView extends GetView<LoginScreenViewController> {
             ),
           ),
         ),
-
         Align(
           alignment: Alignment.centerRight,
           child: TextButton(
-            onPressed: () {},
+            onPressed: () {
+              Get.toNamed(AppRoutes.forgetPassword);
+            },
             child: Text(
               "Forgot password?",
               style: GoogleFonts.inter(
@@ -170,7 +164,7 @@ class LoginScreenView extends GetView<LoginScreenViewController> {
             ),
           ),
         ),
-        SizedBox(height: 28),
+        SizedBox(height: 24),
         FadeSlideIn(
           delayMs: 600,
           child: Row(
@@ -179,9 +173,9 @@ class LoginScreenView extends GetView<LoginScreenViewController> {
               Text(
                 "Don't have an account? ",
                 style: GoogleFonts.inter(
-                  fontSize: 12,
+                  fontSize: 12.5,
                   fontWeight: FontWeight.w600,
-                  color: AppColors.textDark,
+                  color: AppColors.textlight,
                 ),
               ),
               GestureDetector(
@@ -190,8 +184,8 @@ class LoginScreenView extends GetView<LoginScreenViewController> {
                 },
                 child: Text(
                   "Create account",
-                  style: GoogleFonts.inter(
-                    fontSize: 12,
+                  style: GoogleFonts.poppins(
+                    fontSize: 12.5,
                     fontWeight: FontWeight.w800,
                     color: AppColors.accent,
                   ),
